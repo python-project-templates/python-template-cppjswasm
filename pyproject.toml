@@ -89,7 +89,7 @@ search = '"version": "{current_version}"'
 replace = '"version": "{new_version}"'
 
 [tool.cibuildwheel]
-build = "cp311-*"
+build = "cp311-* cp312-* cp313-* cp314-*"
 test-command = "pytest -vvv {project}/python_template_cppjswasm/tests"
 test-extras = "develop"
 
@@ -144,9 +144,14 @@ targets = [
 
 [tool.hatch.build.hooks.hatch-cpp]
 verbose = true
-libraries = [
-    {name = "python_template_cppjswasm/extension_cpp", sources = ["cpp/python-template-cppjswasm/example.cpp", "cpp/python-template-cppjswasm/extension.cpp"], include-dirs = ["cpp"], binding="pybind11"}
-]
+
+[[tool.hatch.build.hooks.hatch-cpp.libraries]]
+name = "python_template_cppjswasm/extension_cpp"
+binding = "pybind11"
+
+sources = ["cpp/python-template-cppjswasm/example.cpp", "cpp/python-template-cppjswasm/extension.cpp"]
+include-dirs = ["cpp"]
+
 
 [tool.hatch.build.targets.sdist]
 exclude = ["*.dll", "*.dylib", "*.so", "*.pyd"]
