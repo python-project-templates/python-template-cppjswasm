@@ -1,6 +1,6 @@
 ## Pre-requisites
 
-You need Python >=3.10 on your machine to install `python-template-cppjswasm`.
+You need Python >=3.11 on your machine to install `python-template-cppjswasm`.
 
 ## Install with `pip`
 

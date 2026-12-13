@@ -30,6 +30,7 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 
 dependencies = []
@@ -89,7 +90,7 @@ search = '"version": "{current_version}"'
 replace = '"version": "{new_version}"'
 
 [tool.cibuildwheel]
-build = "cp311-* cp312-* cp313-* cp314-*"
+build = "cp311-* cp312-* cp313-* cp314-* cp315-*"
 test-command = "pytest -vvv {project}/python_template_cppjswasm/tests"
 test-extras = "develop"
 
